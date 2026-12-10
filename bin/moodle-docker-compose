@@ -9,13 +9,13 @@ basedir="$( cd "$( dirname "$thisfile" )/../" && pwd -P )"
 
 if [ ! -d "$MOODLE_DOCKER_WWWROOT" ];
 then
-    echo 'Error: $MOODLE_DOCKER_WWWROOT is not set or not an existing directory'
+    echo 'Error: $MOODLE_DOCKER_WWWROOT is not set or not an existing directory' >&2
     exit 1
 fi
 
 if [ -z "$MOODLE_DOCKER_DB" ];
 then
-    echo 'Error: $MOODLE_DOCKER_DB is not set'
+    echo 'Error: $MOODLE_DOCKER_DB is not set' >&2
     exit 1
 fi
 
@@ -26,7 +26,7 @@ ver=$(docker compose version > /dev/null 2>&1 && docker compose version --short)
 if [[ $ver =~ ^v?[2|5] ]]; then
   dockercompose="docker compose"
 else
-  echo "Compose ${ver} is not available in Docker CLI, falling back to use docker-compose script"
+  echo "Compose ${ver} is not available in Docker CLI, falling back to use docker-compose script" >&2
   dockercompose="docker-compose"
 fi
 dockercompose="${dockercompose} -f ${basedir}/base.yml"
@@ -204,7 +204,7 @@ if [[ ! -z "$MOODLE_DOCKER_BEHAT_FAILDUMP" ]];
 then
     if [ ! -d "$MOODLE_DOCKER_BEHAT_FAILDUMP" ];
     then
-        echo 'Error: $MOODLE_DOCKER_BEHAT_FAILDUMP is not an existing directory'
+        echo 'Error: $MOODLE_DOCKER_BEHAT_FAILDUMP is not an existing directory' >&2
         exit 1
     fi
     dockercompose="${dockercompose} -f ${basedir}/behat-faildump.yml"
@@ -239,7 +239,7 @@ fi
 localfile="${basedir}/local.yml"
 if [ -f "${localfile}" ]
 then
-  echo "Including local options from ${localfile}"
+  echo "Including local options from ${localfile}" >&2
   dockercompose="${dockercompose} -f ${localfile}"
 fi
 
